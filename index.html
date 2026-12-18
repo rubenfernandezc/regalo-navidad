@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b31"><title>Amigo Invisible · Navidad 2026</title>
+<style>
+:root{color-scheme:dark;--cream:#fff7e8;--gold:#f5d58b}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#28634d 0%,#123b31 52%,#09251f 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+main{width:min(560px,100%);position:relative;text-align:center}.snow{color:var(--gold);font-size:1.35rem;letter-spacing:.4em;margin:8px 0 18px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#d9c18c}
+h1{font-family:Georgia,serif;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;margin:13px 0;color:#fff4d8;text-shadow:0 4px 22px #061c16}
+.subtitle{color:#d8e6d8;line-height:1.55;margin:0 auto 26px;max-width:430px}
+.card{background:linear-gradient(145deg,rgba(255,250,238,.14),rgba(255,255,255,.06));border:1px solid rgba(245,213,139,.4);border-radius:26px;padding:clamp(22px,5vw,36px);box-shadow:0 24px 70px #041b17aa;backdrop-filter:blur(8px)}
+label{display:block;text-align:left;font-weight:700;margin:0 0 9px;color:#f4dfb1}
+select{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #d5bd85;background:#fff8e9;color:#23372c;font-size:1rem;font-weight:600;outline:none}
+button{margin-top:18px;border:0;border-radius:13px;padding:15px 20px;width:100%;font-size:1rem;font-weight:800;cursor:pointer;color:#351e13;background:linear-gradient(135deg,#ffe6a5,#dcae58);box-shadow:0 5px 0 #9c7139}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.result{display:none;margin-top:24px;padding:24px 18px 22px;border-radius:19px;background:linear-gradient(145deg,#fff4d9,#f2dfb6);color:#244234;border:2px solid #e8c879;animation:pop .25s ease-out}
+.result.show{display:block}.result .small{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:#8b6535;font-weight:800}
+.result .person{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,2.65rem);font-weight:700;margin:9px 0 4px;color:#174b39}
+.gift{font-size:2.1rem;margin-bottom:8px}.hint{color:#d4e2d5;font-size:.85rem;line-height:1.5;margin:22px 4px 0}
+.footer{color:#c5d6c8;font-size:.78rem;margin-top:24px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+</style></head><body><main>
+<div class="snow">✦ ❄ ✦</div><div class="eyebrow">Una Navidad para compartir</div>
+<h1>Amigo<br>Invisible</h1>
+<p class="subtitle">Selecciona tu nombre y descubre a quién tienes que hacerle un regalo.<br>¡Y no mires el de los demás! 🤫</p>
+<section class="card">
+<label for="person">¿Quién eres?</label><select id="person"><option value="">Selecciona tu nombre…</option></select>
+<button id="reveal">🎁 Descubrir a quién regalo</button>
+<div class="result" id="result" aria-live="polite"><div class="gift">🎄 🎁 🎄</div>
+<div class="small">Te ha tocado regalar a</div><div class="person" id="recipient"></div><div class="small">¡Shhh… que no se entere!</div></div>
+</section>
+<p class="hint">Cada participante tiene un destinatario. Nadie se regala a sí mismo y cada persona recibe un único regalo.</p>
+<div class="footer">Hecho con ilusión · Navidad 2026</div>
+</main><script>
+const DATA = {"people": ["Abuelo Antonio", "Antonio Hijo", "Abuela María del Mar", "María del Mar", "Rubén", "Raquel"], "assignment": {"Abuelo Antonio": "Abuela María del Mar", "Antonio Hijo": "Rubén", "Abuela María del Mar": "Abuelo Antonio", "María del Mar": "Antonio Hijo", "Rubén": "Raquel", "Raquel": "María del Mar"}};
+const select = document.getElementById('person');
+const result = document.getElementById('result');
+const recipient = document.getElementById('recipient');
+DATA.people.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; select.appendChild(option); });
+select.addEventListener('change', () => { result.classList.remove('show'); recipient.textContent = ''; });
+document.getElementById('reveal').addEventListener('click', () => {
+ if (!select.value) { select.focus(); select.setCustomValidity('Selecciona tu nombre para continuar.'); select.reportValidity(); select.setCustomValidity(''); return; }
+ recipient.textContent = DATA.assignment[select.value];
+ result.classList.remove('show'); requestAnimationFrame(() => result.classList.add('show'));
+});
+</script></body></html>
